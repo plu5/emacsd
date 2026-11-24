@@ -397,6 +397,67 @@ End of week is either a Saturday or the last day of the month."
                   (< (line-number-at-pos) lastline)
                   (setq count (1+ count))))
       (message "%s tâches" count))))
+;; streaks
+(defun all-cdrs-nil-p (list)
+  (if (null list)
+      t
+    (and (null (cdar list))
+         (all-cdrs-nil-p (cdr list)))))
+(defun things-jour-at-point ()
+  (interactive)
+  (save-excursion
+    ;; assure correct position
+    (while (not (or (bobp) (looking-at-p "^- _.*"))) (forward-line -1))
+    (when (looking-at-p "^- _.*") (forward-line))
+    (let (things-list)
+      (while (not (or (eobp) (looking-at-p "[^ ]")))
+        ;; " \\([^*:,\n]+\\)\\(,\\|$\\| :\\)"
+        (while (re-search-forward " \\([^*:,\n[>]+\\)\\(,\\|$\\| :\\|  \\[\\)" (line-end-position) t)
+          (let ((thing (string-trim-right (match-string-no-properties 1))))
+            (add-to-list 'things-list thing)))
+        (forward-line))
+      things-list)))
+(defun increment-thing (thing alist)
+  (let ((item (assoc thing alist)))
+    (when item
+      (setcdr item (1+ (cdr item)))))
+  alist)
+(defun compte-streaks ()
+  (interactive)
+  (save-excursion
+    ;; assure correct position (otherwise things may be double-counted)
+    (beginning-of-line)
+    (while (not (or (bobp) (looking-at-p "^- _.*"))) (forward-line -1))
+    (let* ((things (things-jour-at-point))
+           (things-bools (mapcar (lambda (thing) (cons thing t)) things))
+           (things-alist (mapcar (lambda (thing) (cons thing 1)) things)))
+      ;; go back day by day until things-bools are all nil (no more streaks)
+      (while (not (or (bobp) (all-cdrs-nil-p things-bools)))
+        (forward-line -1)
+        (while (not (or (bobp) (looking-at-p "^- _.*")))
+          (forward-line -1))
+        (setq things (things-jour-at-point))
+        (message "-- loop things : %s"  things)
+        ;; if thing that was in prev day no longer there, change to
+        ;; nil. for those that are still there increment count.
+        (setq
+         things-bools
+         (mapcar
+          (lambda (x)
+            (cons (car x)
+                  (and (cdr x)
+                       (member (car x) things)
+                       (message "%s is still in" (car x))
+                       ;; need the not not bc otherwise 'and' returns the value instead of t
+                       (not (not (setq things-alist (increment-thing (car x) things-alist)))))))
+          things-bools))
+        (message "loop things-bools : %s"  things-bools))
+      ;; sort by the count at the end
+      (setq things-alist
+            (sort things-alist
+                  (lambda (a b)
+                    (> (cdr a) (cdr b)))))
+      (message "things-alist : %s" things-alist))))
 ;; Déplacement automatique d'une tâche
 (defun faire-tache ()
   (interactive)
@@ -444,7 +505,9 @@ End of week is either a Saturday or the last day of the month."
           (delete-char 1)
           (insert "X")))))
   (when (= 4 (prefix-numeric-value arg))
-    (compte-de-taches-sous-jour)))
+    (compte-de-taches-sous-jour))
+  (when (= 16 (prefix-numeric-value arg))
+    (compte-streaks)))
 ;; (define-key org-mode-map (kbd "C-c C-c") 'taches-wrapper)
 ;; github.com/alexott/emacs-configs/blob/91fb0a1/rc/emacs-rc-muse.el#L306
 (defun re-replace-text (from to)
