@@ -384,7 +384,10 @@ End of week is either a Saturday or the last day of the month."
     (when (looking-at-p "^- _.*") (forward-line))
     (let (lastline
           (count 0))
-      (while (not (or (eobp) (looking-at-p "^- _.*") (looking-at-p "^\s*$")))
+      (while (not (or (eobp)
+                      (looking-at-p "^- _.*")
+                      (looking-at-p "^\s*$")
+                      (looking-at-p "^\\*+")))
         (forward-line))
       (setq lastline (line-number-at-pos))
       (forward-line -1)
