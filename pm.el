@@ -279,12 +279,19 @@ replaces common OCR issues and also replaces breaklines with spaces"
 ;; (global-set-key (kbd "H-]") 'p-sommeil)
 ;; + dates pour yasnippet gtd
 (setq p-taches-predefinies
-      '(("11-23" . "[ ] 00:00 souhaite à ls bon anniversaire")
-        ("05-10" . "[ ] 00:00 souhaite à os bon anniversaire")
-        ("04-01" . "[ ] 00:00 souhaite à f bon anniversaire")
-        ("02-20" . "[ ] @tat awav")
+      '(("11-23" . "[ ] 00:00 souhaiter à ls bon anniversaire")
+        ("05-10" . "[ ] 00:00 souhaiter à os bon anniversaire")
+        ("04-01" . "[ ] 00:00 souhaiter à f bon anniversaire")
+        ("12-01" . "[ ] @tat awav vérif")
+        ("11-20" . "[ ] @tat awav : scale the depths")
+        ("01-17" . "[ ] @tat awav battlepass : inscryption")
+        ("12-02" . "[ ] @tat lenovo : fallout new vegas")
         ("jeudi" . "[ ] @red bmqs")
         ("jeudi" . "[ ] @tat epic")
+        ("dimanche" . "[ ] @sys committer les notes+logs+site")
+        ("dimanche" . "[ ] @log appel téléphonique")
+        ("mardi" . "[ ] @log appel téléphonique")
+        ("jeudi" . "[ ] @log appel téléphonique")
         ))
 (defvar jours-de-la-semaine
   '("dimanche" "lundi" "mardi" "mercredi" "jeudi" "vendredi" "samedi"))
