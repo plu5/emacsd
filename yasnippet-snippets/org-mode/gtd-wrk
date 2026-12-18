@@ -3,4 +3,4 @@
 # key: w
 # condition: (looking-back "^w")
 # --
-    + `(format-time-string "%H:%M")`-$0@wrk
+    + `(format-time-string "%H:%M")` @wrk
