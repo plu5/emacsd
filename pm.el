@@ -761,6 +761,12 @@ End of week is either a Saturday or the last day of the month."
    :map python-mode-map
    ("C-c C-c" . (lambda () (interactive) (start-process-shell-command "" "z" (concat "urxvt -e $SHELL --rcfile <(echo \"bspc node -f last; while inotifywait -e close_write .; do python " (buffer-file-name) "; done\")"))))
    ))
+;;; MARKDOWN
+(defun ---MARKDOWN () ())
+(use-package markdown-ts-mode
+  :ensure nil
+  :mode ("\\.md\\'" "\\.mdx\\'" "\\.markdown\\'")
+  :config (require 'markdown-ts-mode-x))
 ;;; ORG MODE
 (defun ---ORG-MODE () ())
 (use-package org
