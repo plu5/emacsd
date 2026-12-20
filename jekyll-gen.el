@@ -1,4 +1,4 @@
-;;; jekyll-gen.el
+;;; jekyll-gen.el  -*- lexical-binding: t; -*-
 ;; Generate jekyll post
 ;; 2026-02-03 09:15
 ;;
@@ -6,7 +6,7 @@
 ;; - emacs >28.1 (because of file-name-concat)
 ;; - requires jekyll-posts-dir to be defined
 
-(setq jekyll-template "---
+(defvar jekyll-template "---
 layout: post
 title:
 date: {date}
@@ -20,7 +20,7 @@ lang:
 {% include fin.html %}
 ")
 
-(setq devlog-template "---
+(defvar devlog-template "---
 layout: post
 title: {num} — 
 date: {date}

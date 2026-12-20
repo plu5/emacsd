@@ -1,3 +1,4 @@
+;;; piped-mode.el  -*- lexical-binding: t; -*-
 (define-derived-mode piped-mode fundamental-mode "piped"
   :after-hook
   (save-excursion

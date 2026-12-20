@@ -1,4 +1,4 @@
-;;; fsffdark-theme.el --- Dark Emacs color theme windows
+;;; fsffdark-theme.el  -*- lexical-binding: t; -*-
 
 ;; Copyright (C) 2003-2014 Free Software Foundation, Inc.
 

@@ -1,4 +1,4 @@
-;;; stripped-down configuration @ 2024-12-08 plu5
+;;; stripped-down configuration @ 2024-12-08 plu5  -*- lexical-binding: t; -*-
 
 ;;; HOW TO USE THIS FILE:
 ;; add to the top of init.el:

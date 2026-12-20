@@ -1,3 +1,4 @@
+;;; setup-hippie.el  -*- lexical-binding: t; -*-
 ;; stolen from magnars
 
 (use-package hippie-exp
